@@ -1,0 +1,396 @@
+<!doctype html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+
+<title>兽人公寓v-1.0</title>
+
+<style>
+
+*{box-sizing:border-box;user-select:none}body{margin:0;background:#110f1b;color:#fff3d8;overflow:hidden;font:14px "Microsoft YaHei",sans-serif;letter-spacing:.1em}
+
+canvas{display:block;width:100vw;height:100dvh;image-rendering:pixelated;touch-action:none;outline:none;cursor:grab}canvas:active{cursor:grabbing}
+
+#hud,#stamp,#title,#help,#bar,#hint,#dot,#touch{position:fixed;pointer-events:none;transition:opacity .55s;text-shadow:0 1px 4px #150c17,0 0 18px #1c0f22}
+
+#hud{inset:0}#stamp{left:3vw;top:4vh;font:bold 14px monospace;letter-spacing:.16em}#stamp:before{content:"";display:inline-block;width:8px;height:8px;background:#ff8c5d;box-shadow:0 0 8px #ff7236;margin-right:10px}
+
+#title{left:4vw;bottom:8vh;text-shadow:0 2px 4px #130b19,0 1px 12px #130b19}#title h1 span{font:600 .54em monospace;letter-spacing:.03em;margin-left:.3em;color:#ffc893}
+
+#title:before{content:'';position:absolute;inset:-80% -40% -80% -60%;background:radial-gradient(ellipse,#1b0d2099,transparent 70%);z-index:-1}h1{font:600 clamp(30px,4vw,62px) SimSun,serif;margin:8px 0 12px;letter-spacing:.2em}small{font:12px monospace;letter-spacing:.25em}
+
+#bar{right:3vw;top:3.3vh;display:flex;gap:6px}
+
+button{pointer-events:auto;cursor:pointer;border:1px solid #fff2d845;color:inherit;font:inherit;background:#19122478;padding:7px 11px;letter-spacing:.08em;touch-action:none}button:hover{background:#ffe7ba;color:#2a1a26}
+
+#help{bottom:4vh;right:3vw;line-height:2;font-size:13px;text-align:right}#dot,#hint{top:50%;left:50%;transform:translate(-50%,-50%)}#dot{width:4px;height:4px;background:#fff9dce0;box-shadow:0 0 3px #000;border-radius:50%}#hint{top:82%;padding:7px 14px;background:#160d20a8;white-space:nowrap}#hint:empty{display:none}
+
+#touch{display:none;bottom:4vh;left:4vw;grid-template-columns:repeat(3,48px);gap:3px}#touch button{height:44px}
+
+.hidden,.hidden *{opacity:0!important;pointer-events:none!important}
+
+@media(pointer:coarse){#touch{display:grid}#title{bottom:25vh}#help{display:none}#bar{font-size:12px}#stamp{top:11vh}}
+
+@media(max-width:800px){#help{font-size:11px;bottom:1vh}#title{bottom:18vh}}
+
+ :root{--panel:clamp(336px,31vw,420px);--sw:calc(100vw - var(--panel));--sh:100dvh}
+
+ body.editing #view{width:var(--sw);height:var(--sh)}
+
+ #studio{position:fixed;inset:0;pointer-events:none;color:#f5ecdc;--peach:#ffc18c;--mint:#b9d2bd;--border:#ffffff1c;font-size:14px;letter-spacing:.045em}
+
+ #studio button{display:inline-flex;align-items:center;justify-content:center;letter-spacing:.03em;white-space:nowrap;background:#ffffff07;border:1px solid var(--border);min-height:34px;padding:6px 12px;border-radius:5px}
+
+ #studio button:hover:not(:disabled),#studio button.active,#studio button:active:not(:disabled){color:var(--peach);background:#ffc18c14;border-color:#ffc18c77}
+
+ #studio button:disabled{opacity:.38;cursor:default}
+
+ #studio :focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+
+ .stage{width:var(--sw);height:var(--sh);position:relative;background:radial-gradient(ellipse at 50% 48%,transparent 43%,#151222ab)}
+
+ .stage header,.stage footer{position:absolute;left:4%;right:4%;display:flex;align-items:center}
+
+ .stage header{top:4%;justify-content:space-between}
+
+ .identity{display:flex;align-items:center;gap:14px}
+
+ #studio h2,#studio h3{margin:0;font-size:clamp(18px,1.85vw,28px);font-weight:600;letter-spacing:.12em}
+
+ #stats{display:block;color:var(--mint);letter-spacing:.1em;font:12px monospace;margin-top:4px}
+
+ #leave kbd{margin-left:10px;color:var(--peach);font:13px monospace}
+
+ .stage footer{bottom:3%;flex-direction:column;gap:12px;color:#c5bdcb;font-size:13px}
+
+ .stage nav,.angles{display:flex;gap:6px;justify-content:center;color:#fff0d9;font-size:14px}
+
+ .stage nav,#studio .angles,#studio #compare,#studio #leave{background:#221f2eda}
+
+ .stage nav{padding:5px;border:1px solid var(--border);border-radius:8px}
+
+ .angles,#compare{position:absolute;top:16%;border-radius:5px}
+
+ .angles{left:4%;flex-direction:column;gap:0}
+
+ #studio .angles button{border:0;border-radius:3px}
+
+ #compare{right:4%;touch-action:none}
+
+ .guide{position:absolute;inset:0 auto 0 0;width:54px;overflow:hidden;pointer-events:none;font:11px/1 monospace;letter-spacing:0;color:#d8d2e2b8}
+ .guide span{display:flex;align-items:center;position:absolute;left:0;transform:translateY(-50%);gap:5px}
+ .guide span:before{content:"";width:6px;height:1px;background:#d8d2e275}
+ .guide .major:before,.guide .zero:before{width:14px;background:currentColor}
+ .guide .zero{color:var(--peach)}
+ .guide:after{content:"cm";position:absolute;top:0;left:0;padding:6px 10px;background:#2a2637;color:var(--mint)}
+ #studio .stage header,#studio .angles{left:max(55px,4%)}
+ @media(max-width:930px),(max-height:590px){
+  .guide{width:39px;font-size:10px}
+  .guide .major:before,.guide .zero:before{width:8px}
+  #studio .stage header,#studio .angles{left:41px}
+ }
+ #settings{position:absolute;right:0;top:0;width:var(--panel);height:100%;background:#211e2a;border-left:1px solid #ffffff18;display:flex;flex-direction:column;pointer-events:auto;box-shadow:-10px 0 30px #19152425;--pad:clamp(16px,2vw,28px)}
+
+ .panelTitle,#tabs,.resets,.files,.setting{display:flex;align-items:center;gap:6px}
+
+ .panelTitle{padding:clamp(12px,3vh,26px) var(--pad) 12px}
+
+ #studio h3{margin-right:auto;font-size:19px}
+
+ #studio .panelTitle button,#studio .resets button{font-size:13px;min-height:28px;padding:4px 8px}
+
+ #tabs{margin:0 var(--pad);border-bottom:1px solid var(--border);gap:0}
+
+ #studio #tabs button{flex:1;padding:8px 0 12px;background:none;border:0;border-radius:0;color:#b8b0c4}
+
+ #studio #tabs button.active{color:var(--peach);box-shadow:inset 0 -2px var(--peach);font-weight:bold}
+
+ #options{padding:11px var(--pad);overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:#70637d transparent;overscroll-behavior:contain}
+
+ .setting{min-height:clamp(56px,8vh,76px);display:grid;grid-template-columns:1fr auto auto;gap:0 7px}
+
+ .setting label{font-size:14px}
+
+ .setting i{color:#a49aad;font:13px monospace;width:18px}
+
+ .setting input[type=number]{background:#17141f;color:var(--peach);border:1px solid #ffffff20;padding:4px 6px;text-align:center;font:14px monospace;width:56px;border-radius:4px;user-select:auto;appearance:textfield}
+
+ .setting input::-webkit-inner-spin-button{appearance:none}
+
+ .setting input[type=range]{grid-column:1/4;appearance:none;width:100%;height:22px;margin:0;cursor:pointer;background:linear-gradient(to right,var(--mint) var(--pct),#50495d var(--pct)) center / 100% 3px no-repeat;accent-color:var(--peach);touch-action:pan-y}
+
+ .setting input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:15px;background:var(--mint);border-radius:3px;box-shadow:0 1px 3px #0006}
+
+ .setting.changed label{color:var(--peach)}
+
+ .setting.changed{--mint:var(--peach)}
+
+ .setting input[type=color]{cursor:pointer;width:52px;height:32px;padding:2px;border:1px solid #fff3;border-radius:4px;background:none}
+
+ .setting.color{min-height:clamp(44px,7vh,62px);border-bottom:1px solid #ffffff0c}
+
+ .setting output{color:#c6bbcf;font:14px monospace;margin-right:6px}
+
+ .tools{padding:10px var(--pad) 14px;border-top:1px solid var(--border)}
+
+ .resets{justify-content:space-between;margin-bottom:10px}
+
+ #studio .resets button{border:none;color:#c3b9d0;padding:0;background:none}
+
+ .files button{flex:1;padding:8px 4px!important}
+
+ #studio #glb{background:var(--peach);color:#211d28;font-weight:bold}
+
+ #studio #glb:hover{background:#ffdbb9}
+
+ #status{font-size:12px;color:var(--mint);margin-top:10px;line-height:1.5}
+
+ @media(max-height:590px),(max-width:930px){
+
+  #studio .stage button{min-height:30px;padding:5px 7px;font-size:12px}
+
+  #studio .identity svg,.stage footer span,#leave kbd{display:none}
+
+  .angles,#compare{top:19%}.stage nav{gap:3px;padding:3px}
+
+  #settings{--pad:14px}.panelTitle{padding-top:10px;padding-bottom:5px}.tools{padding:5px var(--pad) 8px}.resets{margin-bottom:4px}
+
+  .setting{min-height:53px}#status{margin-top:4px}
+
+ }
+
+ @media(max-width:760px) and (orientation:portrait),(max-width:610px){
+
+  :root{--sw:100vw;--sh:45dvh;--panel:100vw}
+
+  #settings{top:var(--sh);height:calc(100dvh - var(--sh));border-left:none;border-top:1px solid var(--border)}
+
+  #studio .stage header{top:3%}#studio h2{font-size:16px}#studio h3{font-size:16px}
+
+  #stats{display:none}.angles,#compare{top:17%}.stage footer{bottom:2%}
+
+  .setting{grid-template-columns:75px 1fr 48px 16px;min-height:44px;gap:6px}
+
+  .setting input[type=range]{grid-column:2;grid-row:1}.setting input[type=number]{width:48px}
+
+  .setting.color{grid-template-columns:1fr auto auto}.tools{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+
+  #studio #tabs button{padding:4px 0 6px}.panelTitle{padding-top:5px}
+
+  #studio .files button{font-size:13px;min-height:30px}
+
+ }
+
+ @media(max-height:480px) and (min-width:611px){
+
+  :root{--panel: min(42vw,316px)}
+
+  #studio #tabs button{padding:3px 0 6px;min-height:26px}
+
+  .panelTitle{padding:5px var(--pad)}#studio h3{font-size:16px}
+
+  #studio .files button{font-size:12px;min-height:26px;padding:4px!important}
+
+  #studio .stage nav button{padding:4px}#stats{display:none}
+
+  .setting{min-height:46px}#options{padding-block:6px}
+
+ }
+
+ #invite{border-color:#ffc9869e;color:#ffdda8;background:#301b25af}
+
+ #invite:hover{background:#ffe7ba;color:#2a1a26}
+
+ #evening{position:fixed;inset:0;pointer-events:none;text-shadow:1px 2px 3px #1b1024}
+
+ #fade{position:absolute;inset:0;background:#191324;opacity:0}
+
+ #evening nav{position:absolute;top:4%;right:3%;display:flex;gap:7px}
+
+ #evening button{background:#211827b8;padding:8px 13px;border-color:#ffe8be82}
+
+ #evening button:hover{background:#ffddae;color:#241324}
+
+ #evening button:disabled{opacity:.55;cursor:default}
+
+ #line{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);padding:11px 20px;background:#1d1427d9;border-left:3px solid #efac73;font-size:clamp(14px,1.55vw,20px);width:max-content;max-width:93%;line-height:1.6}
+
+ #line:before{content:attr(data-speaker);color:#ffc084;margin-right:1.1em;font-size:.85em;white-space:nowrap}
+
+ #line:empty{display:none}
+
+ @media(max-width:690px){#evening button{font-size:12px;padding:7px}#line{padding:7px 10px}}
+
+ #evening [hidden]{display:none}
+
+ #vertexTools{font-size:14px}
+
+ .vrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;margin:4px 0}
+
+ .vrow strong{color:var(--peach);letter-spacing:.08em}
+
+ .vrow label{white-space:nowrap;cursor:pointer}
+
+ .vrow select,.vrow input[type=number]{font:inherit;background:#191624;color:#f5ecdc;padding:6px 9px;border:1px solid #73687d;border-radius:5px;min-width:0}
+
+ .vrow select{width:45%;cursor:pointer}
+
+ .vrow input[type=checkbox]{accent-color:var(--mint);width:16px;height:16px;vertical-align:middle;margin:0 7px 2px 0}
+
+ #modified,#match,#vertexTools p{font-size:13px;color:#b9b3c6}
+
+ #match{color:var(--mint)}
+
+ .vrow.detail{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
+
+ .coordinate label{color:var(--mint);flex:1;min-width:72px}
+
+ .coordinate input{width:36%;text-align:center;user-select:auto}
+
+ #studio .coordinate button{padding:4px 11px;font:18px monospace}
+
+ .viewbtn{margin-top:12px}.viewbtn button{flex:1}
+
+ #vertexTools p{line-height:1.72;margin-bottom:4px}
+
+ @media(max-width:690px),(max-height:550px){
+
+  .vrow{margin:1px 0;min-height:35px}#vertexTools{font-size:13px}
+
+  #studio .vrow button{min-height:28px;padding:3px 8px}
+
+  .vrow.detail{margin-top:6px;padding-top:6px}
+
+  #vertexTools p{margin-top:7px}
+
+ }
+
+  #studio .topobar{display:flex;gap:5px;margin:6px 0}
+
+ #studio .topobar button{flex:1;padding:7px 2px;font-size:13px}
+
+ #studio .topobar button.active{background:var(--peach);color:#241a27}
+
+ #studio .topobar button:disabled{opacity:.43}
+
+ #topoHint,.rangeNote{font-size:12px;color:var(--mint);line-height:1.55;margin:6px 0}
+
+ #studio .setting input[type=number]{width:72px}
+
+ @media(max-width:720px){#studio .setting:not(.color){grid-template-columns:76px 1fr 60px 20px}#studio .setting input[type=number]{width:60px}}
+
+ #castSelect,#outfitSelect{background:#30293c;color:#fff3d8;padding:6px;border:1px solid #ffffff36;border-radius:5px;pointer-events:auto;font:inherit}
+
+ #outfitSelect{margin:0 var(--pad) 8px}
+
+ #castSelect{position:fixed;bottom:12px;left:12px;z-index:120}
+
+ #studio #tabs button{min-width:0;font-size:13px}
+
+ @media(max-width:720px){body.editing #castSelect{bottom:auto;top:calc(var(--sh) - 35px);left:6px;font-size:11px}}
+
+ </style></head><body>
+
+<canvas id="view" tabindex="0"></canvas>
+
+<div id="hud">
+
+<div id="stamp">AUG. 17 &nbsp; 18:42</div>
+
+<div id="title"><small>ROOM &nbsp; / &nbsp; 203</small><h1>兽人公寓<span>v-1.0</span></h1>203 号室 · 佐藤雅尼子</div>
+
+<div id="bar"><button id="inspect" title="V　查看与调节人物">人物调节</button><button id="portrait">人物近景</button><button id="invite" title="B　和雅尼子去阳台">一起抽烟</button><button id="tour">▶ 漫游</button><button id="night">入夜</button><button id="light">开灯</button><button id="sound" title="M　切换配乐和环境音">静音</button><button id="full">全屏</button></div>
+
+<div id="dot"></div><div id="hint"></div>
+
+<div id="help">WASD 移动　拖动鼠标环视　E 互动　F 人物近景　C 蹲下<br>B 一起抽烟　空格 漫游　R 回到室内　H 隐藏界面</div>
+
+<div id="touch"><i></i><button data-k="KeyW">▲</button><button id="action">E</button><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
+
+</div>
+
+<section hidden id="evening"><div id="fade"></div>
+
+ <div id="line" role="status"></div>
+
+ <nav><button id="draw">E　抽一口</button><button id="return">Esc　回屋</button></nav>
+
+</section>
+
+<section hidden id="studio" aria-label="人物调节">
+
+ <div class="stage">
+
+  <header>
+
+   <div class="identity"><svg viewBox="0 0 18 16" width="42" height="38" aria-hidden="true" shape-rendering="crispEdges"><path fill="#b9d2bd" d="M1 0h2v1h2v2h8V1h2V0h2v11h-2v2h-3v2H6v-2H3v-2H1z"/><path fill="#ea9c7f" d="M2 2h1v1h1v2H2zm14 0h-1v1h-1v2h2z"/><path fill="#382f41" d="M4 7h3v2H4zm7 0h3v2h-3zm-3 3h2v1H8z"/></svg>
+
+   <div><h2>佐藤雅尼子</h2><small id="stats"></small></div></div>
+
+   <button id="leave">回到公寓 <kbd>V</kbd></button>
+
+  </header>
+
+  <div class="guide" aria-hidden="true"></div>
+
+  <div class="angles"><button id="front">正面</button><button id="side">侧面</button><button id="back">背面</button></div>
+
+  <button id="compare">按住看默认</button>
+
+  <footer>
+
+   <nav><button id="cycle">表情 · 自动</button><button id="wave">挥手</button><button id="zoom">看近景</button><button id="spin">自动旋转</button><button id="wires">显示线框</button></nav>
+
+   <span id="stageTip">拖动旋转　·　滚轮缩放　·　双击滑杆还原单项</span>
+
+  </footer>
+
+ </div>
+
+ <aside id="settings">
+
+  <div class="panelTitle"><h3>人物调节</h3><button id="undo" title="撤销 Ctrl+Z">撤销</button><button id="redo" title="重做 Ctrl+Y">重做</button></div>
+
+  <div id="tabs"></div>
+
+  <div id="options"></div>
+
+  <div class="tools">
+
+   <div class="resets"><button id="resetTab">还原本组</button><button id="resetAll">全部还原</button></div>
+
+   <div class="files"><button id="load">导入参数</button><button id="save">导出参数</button><button id="glb">导出 GLB</button></div>
+
+   <div id="status" role="status"></div>
+
+   <input type="file" id="params" accept="application/json,.json" hidden>
+
+  </div>
+
+ </aside>
+
+</section>
+
+ <script>const cast=["妹子", "ヤクねこ", "ハメねこ", "カンサイねこ", "アルねこ","佐藤雅尼子"],selectedIndex=Number(new URLSearchParams(location.search).get('c')),I=Number.isInteger(selectedIndex)&&cast[selectedIndex]?selectedIndex:0;document.title=cast[I]+' · 人物调节';</script><script src="vendor/three.min.js"></script>
+<script src="src/model/paint.js"></script>
+<script src="src/model/render.js"></script>
+<script src="src/model/room.js"></script>
+<script src="src/model/town.js"></script>
+<script src="src/wallpaper/defaults.js"></script>
+<script src="src/model/yani.js"></script>
+<script src="src/model/topology.js"></script>
+<script>const extraCast=null;</script><script src="src/model/resident.js"></script>
+<script src="src/model/neck.js"></script>
+<script src="src/model/model-edit.js"></script>
+<script src="src/model/rig.js"></script>
+<script src="src/model/save-model.js"></script>
+<script src="src/model/studio.js"></script>
+<script src="src/model/vertices.js"></script>
+<script src="src/model/tuning.js"></script>
+<script src="src/model/hair.js"></script>
+<script src="src/model/balcony.js"></script>
+<script src="src/wallpaper/music.js"></script>
+<script src="src/model/play.js"></script>
+
+
+</body></html>
+

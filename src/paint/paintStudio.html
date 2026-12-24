@@ -1,0 +1,89 @@
+<style>
+:root{color-scheme:dark;--ink:#fff3ed;--mute:#b3a9c7;--line:#4d415e;--coral:#ffb499;--bg:#201d30}
+*{box-sizing:border-box}
+body{font:14px/1.45 "Microsoft YaHei UI",system-ui;color:var(--ink);background:var(--bg)}
+#paintStudio{position:absolute;inset:0;display:grid;grid-template:62px 1fr / minmax(0,1fr) 308px;pointer-events:none}
+#paintStudio>*{pointer-events:auto}
+#paintStudio header{display:flex;align-items:center;gap:12px;padding:0 20px;background:#241f32;border-bottom:1px solid var(--line);grid-column:1/-1}
+#paintStudio strong{font-size:18px;letter-spacing:1px}
+#paintStudio small,#paintStudio label,#paintStudio output{color:var(--mute);font-size:12px}
+#paintStudio .spacer{flex:1}
+#paintStudio button,#paintStudio select,#hexCode,#paintStudio .chip{font:inherit;border-radius:7px;border:1px solid var(--line);padding:8px 11px;background:#342e48;color:var(--ink);cursor:pointer;transition:background .12s}
+#paintStudio button:hover:not(:disabled),#paintStudio select:hover{background:#52435f}
+#paintStudio button:disabled{opacity:.38;cursor:default}
+#paintStudio button.chosen{color:var(--coral);background:#553b48;border-color:#ce846d}
+#paintStudio button.accent{background:var(--coral);color:#352231;font-weight:700;border-color:#ffd2b5}
+#paintStudio button.accent:hover{background:#ffd2b5}
+#paintStudio .row{display:flex;gap:7px;align-items:center}
+#paintStudio .equal>*{flex:1;min-width:0}
+#paintStudio aside{min-height:0;overflow-y:auto;background:#272235;border-left:1px solid var(--line);padding:2px 19px 12px;scrollbar-width:thin}
+#paintStudio section{display:grid;gap:12px;padding:17px 0;border-bottom:1px solid var(--line)}
+#paintStudio section:last-child{border:0}
+#paintStudio h3{font-size:13px;color:#ecddfd;letter-spacing:.07em}
+#paintStudio .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#paintStudio .tools button{font-size:13px;padding:9px 0 7px}
+#paintStudio .tools svg{display:block;margin:0 auto 5px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#paintStudio input[type=range]{width:100%;accent-color:var(--coral);cursor:pointer;display:block;margin-top:6px}
+#paintStudio .pal{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+#paintStudio .pal button{height:25px;border-radius:5px;padding:0;border:1px solid #ffffff26}
+#paintStudio .pal button.selected{outline:2px solid white;outline-offset:2px}
+#inkColor{padding:0;border:0;background:none;width:62px;height:42px;cursor:pointer}
+#hexCode{width:100px;cursor:text;font-family:monospace;letter-spacing:.04em;text-transform:uppercase}
+#paintStudio #space{position:relative;overflow:hidden;pointer-events:none}
+#space>*{pointer-events:auto}
+#view{position:absolute;top:62px;left:0;width:calc(100% - 308px);height:calc(100dvh - 62px);image-rendering:auto;cursor:crosshair;background:#423951}
+#paintStudio .hud{position:absolute;padding:8px 11px;border:1px solid #e4c9ff29;background:#211a31e6;border-radius:10px;display:flex;gap:6px;align-items:center}
+#paintStudio .dock{bottom:17px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#paintStudio .dock button{border:0;padding:6px 10px;font-size:13px}
+#paintStudio .hint{position:absolute;bottom:82px;left:0;right:0;text-align:center;color:#f2e6ff;font-size:12px;text-shadow:0 1px 4px #1c1127;pointer-events:none}
+#paintStudio .status{top:15px;left:16px;color:#ffe2cb;font-size:12px;pointer-events:none}
+#paintStudio #statusLine{color:#b7e6d7}
+#paintStudio .logo{width:34px;height:34px;fill:var(--coral)}
+#paintStudio select{min-width:0;width:100%}
+#paintStudio #ring{pointer-events:none;position:fixed;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #130a20;z-index:9}
+#paintStudio .badge{font:11px monospace;color:#b5a3c6;letter-spacing:2px}
+#paintStudio .muted{font-size:12px;background:transparent;color:var(--mute);padding:5px 8px}
+@media(max-width:880px){#paintStudio{grid-template-columns:minmax(0,1fr) 258px}#view{width:calc(100% - 258px)}#paintStudio .badge,#paintStudio .hint{display:none}#paintStudio aside{padding:0 12px}#paintStudio .dock{gap:1px}#paintStudio .dock button{padding:5px 6px}#paintStudio header{padding:0 10px;gap:5px}}
+</style>
+<div id="paintStudio">
+<header><svg class="logo" viewBox="0 0 32 32"><path d="M2 3h4v3h4v3h12V6h4V3h4v22h-4v3H6v-3H2Z"/><path fill="#30253a" d="M7 14h4v6H7zm14 0h4v6h-4zm-7 6h4v3h-4z"/></svg>
+<strong>晚风涂绘室</strong><span class="badge">YUNAGI / 3D PAINT</span><span class="spacer"></span>
+<small id="statusLine" role="status">本地草稿</small>
+<button id="loadLayer">导入图层</button><input type="file" id="paintFile" hidden accept=".json,image/png">
+<button id="saveLayer">导出图层</button><button class="accent" id="saveWall">导出壁纸 ↗</button>
+</header>
+<div id="space">
+<div class="hud status"><span id="region">正面</span>　<span id="zoomLabel"></span></div>
+<div class="hud" style="right:16px;top:15px"><button id="undo" title="Ctrl + Z">↶ 撤销</button><button id="redo" title="Ctrl + Y">↷ 重做</button></div>
+<div class="hint">左键绘制　·　右键旋转　·　滚轮缩放　·　空格拖动平移</div>
+<div class="hud dock"><button id="whole">全身</button><button id="portrait">头部</button><button id="ears">猫耳</button><button id="backView">背面</button><button id="rotateLeft">↶ 45°</button><button id="rotateRight">45° ↷</button></div>
+</div>
+<aside>
+<section>
+<div class="bar"><h3>角色模型</h3><span class="badge">01</span></div>
+<select id="paintGuest" aria-label="选择人物"><option value="5">佐藤雅尼子</option><option value="0">妹子</option><option value="1">雅库猫</option><option value="2">哈梅猫</option><option value="3">关西猫</option><option value="4">酒猫</option></select>
+<div class="row equal"><button id="casual" class="chosen">常服</button><button id="coat">冬装</button><button id="evening">冬装 · 夜</button></div>
+</section>
+<section>
+<div class="bar"><h3>绘画工具</h3><span class="badge">02</span></div>
+<div class="row equal tools">
+<button id="penTool" title="B" class="chosen"><svg viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4M4 16l4 4"/></svg>画笔</button>
+<button id="rubTool" title="E"><svg viewBox="0 0 24 24"><path d="m3 14 11-11 7 7-10 11H9zM8 9l7 7M10 21h11"/></svg>橡皮</button>
+<button id="pickTool" title="I"><svg viewBox="0 0 24 24"><path d="M2 22l2-6 10-10 4 4-10 10zM12 4l8 8M15 6l3-3q4-2 3 3l-3 3"/></svg>吸色</button>
+<button id="orbitTool" title="R"><svg viewBox="0 0 24 24"><path d="M3 8a10 10 0 1 1 1 11M3 3v6h6M2 14h3m4-1h2m4 0h2m3-1h2"/></svg>旋转</button>
+</div>
+<label>笔刷直径 <output id="brushNum" style="float:right"></output><input type="range" min="2" max="144" value="23" id="brushSize"></label>
+<label>不透明度 <output id="alphaNum" style="float:right"></output><input type="range" min="1" max="100" value="100" id="paintAlpha"></label>
+<select id="paintMask" aria-label="限定绘画范围"><option value="">所有可见表面</option><option value="ear1">仅画无耳环侧 · 耳 1</option><option value="ear-1">仅画另一侧 · 耳 2</option><option value="head">仅画头发和脸</option><option value="body">仅画躯干和衣服</option></select>
+</section>
+<section>
+<div class="bar"><h3>颜色</h3><span class="badge">03</span></div>
+<div class="row"><input id="inkColor" type="color" value="#211e29" aria-label="笔刷颜色"><input id="hexCode" value="#211e29" maxlength="7" aria-label="色值"><button class="muted" id="sampleBase">看原图</button></div>
+<div class="pal" id="swatches"></div>
+</section>
+<section>
+<div class="row equal"><button id="savePng">图层 PNG</button><button id="clearLayer">清空此角色</button></div>
+<small>每个角色独立保存。导出壁纸会合并六人的草稿，生成可直接使用的 HTML 副本。</small>
+</section>
+</aside>
+<div id="ring" hidden></div></div>

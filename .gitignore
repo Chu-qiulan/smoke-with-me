@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+node_modules/
+packages/
+*.log
+*.tmp
+.env*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.mp4
+*.zip
+*.glb

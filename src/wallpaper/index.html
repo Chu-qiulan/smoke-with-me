@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh" data-wallpaper><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>陪一根 · 晚风阳台</title>
+<style>*{margin:0}body{background:#201727;overflow:hidden}canvas{display:block;width:100vw;height:100dvh;touch-action:none;image-rendering:pixelated;user-select:none;-webkit-touch-callout:none}</style>
+</head><body><canvas id="view" aria-label="晚风阳台"></canvas><style>
+#handset{position:fixed;right:6vw;bottom:6vh;width:min(36vw,44vh,max(350px,32vh));aspect-ratio:128/240;z-index:4;transform:translateY(115%);visibility:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#handset.open{visibility:visible}
+/* Eight extra units around the 128 x 240 button layout for tilt and shadows. */
+#phoneView{position:absolute;left:-6.25%;top:-3.333333%;width:112.5%;height:106.666667%;visibility:hidden;image-rendering:auto;pointer-events:none}
+#handset button{position:absolute;appearance:none;background:none;border:0;cursor:pointer;left:11%;top:22.9%;width:37%;height:15%;padding:0;transition:transform .15s;outline-offset:0;-webkit-tap-highlight-color:transparent}
+#handset button:focus-visible{outline:2px dashed #ffe7aa}
+#handset .adjust{left:10%;top:calc(19% + var(--n)*13.65%);width:19%;height:13%}
+#handset .plus{left:71%}
+#handset .switch{top:61%;width:80%;height:12%;left:10%}
+#handset #autoWeather{top:73%}
+#handset #trackSwitch{left:11%;width:77%;top:19%;height:31%}
+#handset .control{left:12%;width:24%;top:67%;height:15%}
+#handset #playTrack{left:36%;width:28%}
+#handset #forward{left:64%}
+#handset #putAway,#handset #pageBack{left:20%;top:81.5%;height:13%;width:60%}
+#handset #pageClose{left:70%;top:7%;height:15%;width:24%}
+#handset .look{top:calc(22% + var(--row)*20.83%);height:20.83%;width:40%;left:10%}
+#handset .look:nth-child(even){left:50%}
+#handset .look:nth-child(-n+2){--row:0}
+#handset .look:nth-child(3),#handset .look:nth-child(4){--row:1}
+#handset .look:nth-child(n+5){--row:2}
+#handset #pageBack{top:85%;height:10%}
+@media(max-aspect-ratio:1/1){#handset{width:min(45vw,44vh);right:2.8vw;bottom:3vh}}
+@media(max-aspect-ratio:3/5){#handset{width:45vw;bottom:2vh}}
+@media(max-height:440px){#handset{width:47vh;bottom:4vh;right:4vw}}
+</style>
+<section id="handset" lang="en" aria-label="Phone" inert>
+ <div id="phoneHome">
+ <button aria-label="Focus" id="focusApp"></button>
+ <button aria-label="Previous apps" id="prevApps"></button>
+ <button aria-label="Next apps" id="nextApps"></button>
+ <button aria-label="Sleep, Off" id="sleepApp"></button>
+ <button aria-label="Camera" id="cameraApp"></button>
+ <button aria-label="Calendar" id="calendarApp"></button>
+ <button aria-label="Contacts, choose left and right" id="contacts"></button>
+ <button aria-label="Take a break" id="smoking"></button>
+ <button aria-label="Clock, switch time of day" id="clockApp"></button>
+ <button aria-label="Weather, change weather" id="weatherApp"></button>
+ <button aria-label="Filters" id="filterApp"></button>
+ <button aria-label="Mail" id="mailApp"></button>
+ <button aria-label="Music" id="musicApp"></button>
+ <button aria-label="Settings" id="settingsApp"></button>
+ <button aria-label="Put away phone" id="putAway"></button>
+ </div>
+ <div id="phonePage" hidden>
+ <div id="focusPanel" role="group" aria-label="Focus timer" hidden></div>
+ <div id="cameraPanel" role="group" aria-label="Camera" hidden></div>
+ <div id="pairPanel" role="group" aria-label="Choose left and right characters" hidden></div>
+ <div id="lookList" role="group" aria-label="Filters">
+ <button class="look" id="originalLook" aria-label="Original, no filter" aria-pressed="true"></button>
+ <button class="look" id="warmLook" aria-label="Warm" aria-pressed="false"></button>
+ <button class="look" id="coolLook" aria-label="Moody" aria-pressed="false"></button>
+ <button class="look" id="goldLook" aria-label="Gold 200" aria-pressed="false"></button>
+ <button class="look" id="superiaLook" aria-label="Superia" aria-pressed="false"></button>
+ <button class="look" id="acrosLook" aria-label="Acros" aria-pressed="false"></button>
+ </div>
+ <div id="adjustments" role="group" aria-label="Settings" hidden>
+ <button class="switch" id="propMode" aria-label="Props"></button>
+ <button class="switch" id="realTime" aria-label="Real Time"></button>
+ <button class="switch" id="autoWeather" aria-label="Auto Weather"></button>
+ </div>
+ <div id="transport" role="group" aria-label="Music" hidden>
+ <button id="shareBuds" aria-label="Share earphones" style="z-index:3;left:51%;top:34%;width:31%;height:6%"></button>
+ <button id="trackSwitch" aria-label="Switch track"></button>
+ <button class="control" id="rewind" aria-label="Back 10 seconds"></button>
+ <button class="control" id="playTrack" aria-label="Pause"></button>
+ <button class="control" id="forward" aria-label="Forward 10 seconds"></button>
+ </div>
+ <div id="calendarPanel" role="group" aria-label="Calendar" hidden></div>
+ <div id="mailInfo" role="note" hidden></div>
+ <button id="pageClose" aria-label="Close window"></button>
+ <button id="pageBack" aria-label="Back to home screen"></button>
+ </div>
+</section>
+<!--The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+--><script type="application/json" id="paintData">{{PAINT_DATA}}</script><script src="vendor/three.min.js"></script>
+<script src="src/wallpaper/cast.js"></script>
+<script src="src/wallpaper/paint.js"></script>
+<script src="src/wallpaper/preferences.js"></script>
+<script src="src/wallpaper/render.js"></script>
+<script src="src/wallpaper/wind.js"></script>
+<script src="src/wallpaper/town.js"></script>
+<script src="src/wallpaper/defaults.js"></script>
+<script src="src/wallpaper/hair-guard.js"></script>
+<script src="src/wallpaper/resident.js"></script>
+<script src="src/wallpaper/music.js"></script>
+<script src="src/wallpaper/audio.js"></script>
+<script src="src/wallpaper/smoke.js"></script>
+<script src="src/wallpaper/props.js"></script>
+<script src="src/wallpaper/rail.js"></script>
+<script src="src/wallpaper/clock.js"></script>
+<script src="src/wallpaper/seasonal.js"></script>
+<script src="src/wallpaper/winter.js"></script>
+<script src="src/wallpaper/snow.js"></script>
+<script src="src/wallpaper/rain.js"></script>
+<script src="src/wallpaper/seasons.js"></script>
+<script src="src/wallpaper/rig.js"></script>
+<script src="src/wallpaper/face.js"></script>
+<script src="src/wallpaper/after-pet.js"></script>
+<script src="src/wallpaper/pet.js"></script>
+<script src="src/wallpaper/filters.js"></script>
+<script src="src/wallpaper/focus.js"></script>
+<script src="src/wallpaper/camera.js"></script>
+<script src="src/wallpaper/phone.js"></script>
+<script src="src/wallpaper/arms.js"></script>
+<script src="src/wallpaper/drink.js"></script>
+<script src="src/wallpaper/breath.js"></script>
+<script src="src/wallpaper/habits.js"></script>
+<script src="src/wallpaper/umbrella.js"></script>
+<script src="src/wallpaper/christmas-trees.js"></script>
+<script src="src/wallpaper/christmas.js"></script>
+<script src="src/wallpaper/festival.js"></script>
+<script src="src/wallpaper/paint-atlas.js"></script>
+<script src="src/wallpaper/duo.js"></script>
+<script src="src/wallpaper/study.js"></script>
+<script src="src/wallpaper/balcony.js"></script>
+</body></html>

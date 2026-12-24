@@ -1,0 +1,6 @@
+* text=auto eol=lf
+dist/*.html -text linguist-generated
+vendor/*.js -text linguist-vendored
+*.ogg binary
+*.jpg binary
+*.png binary
