@@ -1,0 +1,44 @@
+﻿陪一根 · Desktop Preview 0.3
+Windows x64 · 英文操作界面
+
+解压整个文件夹，双击 SmokeWithMe.exe。请保留同目录下的 HTML、JS、DLL 和许可文件。
+使用 .NET Framework 4.8 及 Microsoft Edge WebView2 Runtime，无需 Wallpaper Engine。
+若其他动态壁纸仍在播放，建议先暂停，以免画面和声音重叠。
+
+帧率
+点击窗口上方的「60 FPS」或右键托盘猫咪选择 Frame rate。
+15 FPS 是节能档，30 FPS 适合后台，60 FPS 为默认值。高刷屏可选 90、120 FPS。
+Match display 跟随显示器刷新节奏，不再额外限帧，GPU 占用可能升高。
+设置会自动保存。上一版的 15 FPS 节能选择会保留，旧版默认 30 FPS 会升为 60 FPS。
+
+运行模式
+Set as Wallpaper    设为主屏动态壁纸，不会修改系统壁纸文件。
+Mini / F9           切换到可拖动的置顶小窗。
+Window mode / F8    回到普通窗口。桌面模式下请双击托盘猫咪。
+Mute / Unmute / M   静音或恢复声音。
+Pause / Resume      暂停或继续，也可用空格键。
+键盘快捷键仅在应用窗口获得焦点时生效。
+
+桌面模式
+右键任务栏托盘里的猫咪打开菜单。找不到时，请展开隐藏图标。
+Pause for full-screen apps    其他全屏应用覆盖主屏时自动暂停。
+Desktop mouse interaction     开关桌面互动。
+Exit Smoke with Me            停止并退出应用。
+
+单击栏杆上的手机打开菜单。单击角色头部、身体或尾巴后移动鼠标，停留片刻即可结束。
+请避开桌面图标。拖动框选不会开始新的抚摸。手机里的镜头滑条可以点击定位。
+启动与恢复
+首次启动进入普通窗口。以后双击 EXE 或登录 Windows 时自动启动，都会恢复最后的运行模式。
+想让下次直接进入壁纸，请在壁纸模式下右键系统托盘猫咪，选择 Exit Smoke with Me，或者直接正常关机。
+如果先双击托盘图标回到窗口再退出，下次就会回到窗口。小窗也会单独记忆。
+桌面还没准备好时程序会稍候重试。如果始终无法挂载，会退回普通窗口。
+需要临时从窗口启动时，可以使用 SmokeWithMe.exe --window。
+
+右键托盘里的猫咪，勾选 Start with Windows，即可在当前 Windows 用户登录时自动运行。
+取消勾选即可关闭自启动。开关默认关闭，不影响运行模式记忆。
+启用前请先把整个 app 文件夹放到长期使用的位置。移动或删除程序前先取消勾选，移动后在新位置重新开启。
+开关管理的是当前账户启动文件夹中的 Smoke with Me - Desktop.lnk 快捷方式。
+若系统禁用了该启动项，请在 Windows 的启动应用设置中检查。
+
+设置保存在 %LOCALAPPDATA%\SmokeWithMe\DesktopPrototype。
+这是未签名的本地原型，仅支持主屏桌面挂载。
