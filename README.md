@@ -1,61 +1,73 @@
-# 陪一根 · smoke with me
+# 陪一根 · Smoke with Me
 
-一张可以互动的 PSX 风格阳台壁纸。傍晚的电车从对街开过，六只猫轮流到栏杆边来。拿起手机，选两位常驻搭档，或让朋友偶尔来串门。
+**[下载 Windows 离线安装包（中文向导）](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3-zh-CN.msi)**　·　**[Download for Windows (English setup)](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3-en-US.msi)**
 
-![雅尼和妹子在夕阳下的阳台](docs/cover.jpg)
+[中文使用说明](#中文)　·　[English guide](#english)　·　[Steam 创意工坊 / Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856287097)
 
-## 直接使用
+**Windows 10 / 11 · 64 位 x64 · 约 5 MB**　只选一个下载。无需购买 Wallpaper Engine。
 
-下载并解压整个仓库，打开 `dist` 文件夹。四个 HTML 都能独立离线运行。建议使用支持 WebGL 2 的 Chrome 或 Edge。GitHub 的文件预览只显示源代码。
+**Windows 10 / 11 · x64 · 5 MB**　Pick one installer. No Wallpaper Engine required.
 
-| 入口 | 用途 |
-| --- | --- |
-| [index.html](dist/index.html) | 普通版。用浏览器打开，或在 Wallpaper Engine 中作为网页壁纸导入 |
-| [development.html](dist/development.html) | 开发版。用 F2 打开动作面板，预览双人动作、节日和服装 |
-| [model-editor.html](dist/model-editor.html) | 人物编辑器。调整比例、五官、头发和顶点，导入导出造型 JSON，导出 GLB |
-| [paint-editor.html](dist/paint-editor.html) | 贴图编辑器。在模型表面绘画，导出图层 JSON、PNG 或带手绘的普通版壁纸 |
+![冬夜的阳台上，雅尼子身后驶过一列电车 · A train passes behind Yani on a snowy evening](docs/balcony.png)
 
-[操作与导出](docs/offline.md) · [调试面板](docs/debug.md) · [创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3856287097)
+## 中文
 
-## 重新构建
+傍晚，电车从对街开过，窗户一扇一扇亮起来。六只喵喵会轮流来阳台陪你。你可以摸摸她们的头，给她们选首歌，或者就让这座小城在桌面上慢慢入夜。
 
-使用 Python 3.10 或更高版本，在仓库根目录运行。构建只依赖标准库，无需网络。
+### 第一次用，跟着这三步走
 
-```sh
-python build.py
-python build.py --check
-python build.py --zip
-```
+1. **[点这里下载](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3-zh-CN.msi)**。下载好后，按键盘上的 **Windows 键 + E**，在左边点 **下载**。双击名字叫 **SmokeWithMe-0.3-zh-CN** 的文件。文件名最后有 **.msi** 也一样。
+2. **点「下一步」→「安装」→「完成」**。回到桌面，双击小猫图标 **Smoke with Me**。第一次打开会先出现一个窗口。
+3. **点右上角橙色的 Set as Wallpaper**。下面这排按钮里，最右边那个就是。窗口会收起来，阳台就留在主屏幕上了。
 
-第一条命令从源码重建四个页面，第二条检查成品与源码是否一致，第三条还会生成 `packages/smoke-with-me-v2.0.zip`。修改前先备份个人导出。直接改动 `dist` 会在下次构建时被覆盖。
+![窗口上方的按钮，最右边是橙色的 Set as Wallpaper](docs/toolbar.png)
 
-| 目录 | 内容 |
-| --- | --- |
-| `src/wallpaper/` | HTML 外壳及按加载顺序组合的脚本。人物、天气、手机、双人动作和贴图分开维护 |
-| `src/debug/` | 开发版动作检查器及其挂接逻辑 |
-| `src/model/` · `src/paint/` | 造型编辑和表面绘画工具 |
-| `assets/characters/` · `assets/paint.json` | 六人默认参数和手绘图层 |
-| `assets/audio/` · `vendor/` | 工程音频、Three.js 及其许可文件 |
+**先点一下栏杆上的手机。** 点 **Contacts** 选一只或两只喵喵，点 **MP3** 放音乐，点 **Calendar** 试试节日。再点她手里的手机就能收起来。在桌面上单击她的头，轻轻移动鼠标，停下来就会松手。
 
-### 更新默认人物
+**想关掉壁纸？** 在电脑右下角的时间旁边找到小猫。没看到就先点 **∧**。右键点小猫，选 **Exit Smoke with Me**。双击小猫可以回到普通窗口。
 
-造型参数与角色编号对应。先核对导出 JSON 的 `format` 为 `five-v2-编号`，再替换 `assets/characters/编号.json` 并重新构建。GLB 用于外部建模软件，壁纸读取 JSON。
+**想开机就看到她们？** 右键点小猫，勾上 **Start with Windows**，再把壁纸设好。下次登录时会恢复上次的模式。取消勾选就能关掉自启动。
 
-| 编号 | 0 | 1 | 2 | 3 | 4 | 5 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 人物 | 妹子 | ヤクねこ | ハメねこ | カンサイねこ | アルねこ | 佐藤雅尼子 |
+<details>
+<summary>打不开、想卸载，或者已经有 Wallpaper Engine？</summary>
 
-手绘图层 JSON 中的 `character` 是编号，`src` 是 PNG 数据。将 `src` 写到 `assets/paint.json` 里对应编号的键，保留其他人的图层。修改网格或衣物后应检查耳尖等局部颜色。新增服装如有独立纹理，应与原有手绘图集分开，避免打乱已有三角面的顺序。
+- **提示缺少 WebView2**　请先从[微软网页](https://developer.microsoft.com/microsoft-edge/webview2/#download)下载 **Evergreen Standalone Installer** 下的 **x64**，装好后再打开小猫。壁纸本身可以离线安装和使用，电脑需要有 WebView2 和 .NET Framework 4.8。要带到没网的电脑上，请提前准备好缺少的组件。
+- **提示发布者未知**　这是尚未数字签名的预览版。请确认下载来源，拿不准时先取消安装。
+- **想卸载**　先关掉自启动并退出壁纸。打开 Windows 的「设置」→「应用」，找到 **Smoke with Me**，选择「卸载」。
+- **已有 Wallpaper Engine**　直接到 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3856287097)点「订阅」，然后在 Wallpaper Engine 里选这张壁纸。两种方式选一种就够了。
+- **想免安装**　[下载便携版 ZIP](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-Desktop-0.3-win-x64.zip)，右键选「全部解压」，打开解压出来的文件夹，双击 **SmokeWithMe.exe**。请把同文件夹里的文件放在一起。
 
-### 验证
+</details>
 
-可选的浏览器测试需要 Node.js、Playwright 和本机 Chrome。
+## English
 
-```sh
-npm install --no-save --no-package-lock playwright
-node tests/offline.cjs
-```
+A train rolls past the apartments as the windows light up one by one. Six cats take turns joining you on the balcony. Give one a head pat, put on a song, or leave the little city to settle into the evening.
 
-测试会在独立浏览器环境中检查人物切换、参数与模型导出、贴图图层和手绘壁纸导出，以及普通版和开发版入口。
+### Your first visit
 
-本仓库仅收录 v2.0 六人普通版、对应开发工具和重建所需资源。素材来源见 [NOTICE.md](NOTICE.md)。
+1. **[Download the offline installer](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3-en-US.msi)**. Press **Windows key + E**, choose **Downloads** on the left, then double-click **SmokeWithMe-0.3-en-US**. You may also see **.msi** at the end of the name.
+2. **Click Next → Install → Finish**. Double-click the **Smoke with Me** cat icon on your desktop. The balcony opens in a window the first time.
+3. **Click the orange Set as Wallpaper button** at the far right of the bar below. The window disappears and the balcony moves to your main screen.
+
+![Look for the orange Set as Wallpaper button on the far right](docs/toolbar.png)
+
+**Try the phone on the railing.** Choose **Contacts** to invite one or two cats, **MP3** to play a song, or **Calendar** to visit a holiday. Click the phone in her hand to put it away. To pet a cat on your desktop, click her head once and gently move the mouse. Stop moving to let go.
+
+**Ready to leave?** Find the cat by the clock in the bottom right. Click **∧** if it’s hidden. Right-click the cat and choose **Exit Smoke with Me**. Double-click the cat to return to a window.
+
+**Want the balcony back every morning?** Right-click the cat, tick **Start with Windows** and leave the app in wallpaper mode. It remembers the last mode you used. Untick the same option to turn it off.
+
+<details>
+<summary>Need help opening or removing it? Already have Wallpaper Engine?</summary>
+
+- **Missing WebView2**　On [Microsoft’s download page](https://developer.microsoft.com/microsoft-edge/webview2/#download), choose **x64** under **Evergreen Standalone Installer**. Install it, then open the cat icon again. The wallpaper installs and runs offline. It needs WebView2 and .NET Framework 4.8 on your PC, so bring any missing components with you if the PC has no internet access.
+- **Unknown publisher**　This preview is unsigned. Check where the file came from and cancel if unsure.
+- **To uninstall**　Turn off **Start with Windows** first, then exit the wallpaper. Open Windows **Settings → Apps**, find **Smoke with Me** and choose **Uninstall**.
+- **Already using Wallpaper Engine?** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856287097) and select the wallpaper in Wallpaper Engine. You only need one version.
+- **Prefer a portable copy?** [Download the ZIP](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-Desktop-0.3-win-x64.zip), right-click it, choose **Extract All**, open the extracted folder and double-click **SmokeWithMe.exe**. Keep the files together.
+
+</details>
+
+---
+
+[人物与贴图编辑器 / Editors](docs/offline.md) · [工程说明 / Build notes](docs/project.md) · [Windows 独立版 / Desktop](https://github.com/Chu-qiulan/smoke-with-me/tree/desktop/desktop) · [素材署名 / Credits](NOTICE.md)
