@@ -1,5 +1,7 @@
 # 陪一根 · Desktop Preview 0.3
 
+[中文离线安装包](./SmokeWithMe-0.3-zh-CN.msi?raw=true) · [English offline installer](./SmokeWithMe-0.3-en-US.msi?raw=true) · [图解 / Quick start](../README.md)
+
 [下载 Windows x64 便携版 0.3](./SmokeWithMe-Desktop-0.3-win-x64.zip?raw=true)
 
 解压整个压缩包，打开 `SmokeWithMe/SmokeWithMe.exe`。需要 Microsoft Edge WebView2 运行时，无需安装 Wallpaper Engine。
@@ -36,3 +38,13 @@
 ## 模式恢复自测
 
 依次使用 --test-desktop --cycle=window=mini --window、--test-desktop --cycle=mini=desktop、--test-desktop --cycle=desktop=desktop --startup、--test-desktop --cycle=desktop=window、--test-desktop --cycle=window=window。每次等待进程退出。检查 checks/restart/run.txt。测试只在 checks/restart/test-startup 内验证快捷方式的创建与移除，不要求用户注销或重启。
+
+## 打包离线安装版
+
+安装包包含 app 目录下的场景、音乐、程序和许可文件，使用电脑已有的 .NET Framework 4.8 和 WebView2 Runtime。安装范围为当前用户，创建桌面和开始菜单快捷方式。两个安装包对应同一个产品，选择其中一种语言即可。
+
+使用 WiX Toolset 3.14.1。在 desktop 目录中运行以下命令，将路径替换成本机包含 candle.exe 和 light.exe 的目录。
+
+    ./installer/build.ps1 -Wix "C:\Program Files (x86)\WiX Toolset v3.14\bin"
+
+发布新版时应更新 Setup.wxs 的产品版本及 Product Id，保留 UpgradeCode，并同步修改安装包名称和下载链接。

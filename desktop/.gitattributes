@@ -4,3 +4,4 @@ app/** -text
 *.dll binary
 *.ico binary
 src/bridge.js -text
+*.msi binary

@@ -1,0 +1,6 @@
+<WixLocalization Culture="zh-cn" Codepage="936" xmlns="http://schemas.microsoft.com/wix/2006/localization">
+  <String Id="Lang">2052</String>
+  <String Id="Newer">这台电脑上已经有更新的版本了。</String>
+  <String Id="WelcomeDlgDescription">欢迎来到《陪一根》的阳台。安装完成后，桌面上会出现一只小猫。双击 Smoke with Me 就能打开壁纸。安装过程无需联网，程序的按钮为英文。</String>
+  <String Id="ExitDialogDescription">点击“完成”关闭这个窗口。如果刚装好壁纸，请双击桌面的 Smoke with Me，再点右上角橙色的 Set as Wallpaper。</String>
+</WixLocalization>
