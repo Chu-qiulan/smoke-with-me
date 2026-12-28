@@ -47,6 +47,30 @@ async function test(){
    assert.equal(await page.evaluate('!!document.getElementById("motionInspector")'),file==='development.html');
    await page.evaluate('detailPaint.sheets.get(5).ready.then(()=>true)');
    assert.equal(await page.evaluate('prepareGuest(4).modelEdit.current.mouthW'),94);
+   if(file==='development.html'){
+    // At full reach the palm (-s on local X) must face inward on both sides.
+    const reversed=await page.evaluate(()=>{
+     const cases=[[0,'chin'],[1,'fringe'],[1,'ear'],[5,'rub'],[5,'yawn'],
+      ...cast.map((_,i)=>[i,'gust'])];
+     const failed=[];
+     for(const [id,action] of cases){
+      change(id);
+      habits.preview(action);
+      for(let i=0;i<48;i++){elapsed+=1/30;animate(1/30)}
+      const j=guest.resident.joints;
+      for(const s of action==='chin'?[-1,1]:[-1]){
+       const wrist=j['wrist'+s];
+       wrist.updateWorldMatrix(true,false);
+       const palm=vec(-s,0,0).transformDirection(wrist.matrixWorld);
+       const inward=vec(-s,0,0).transformDirection(j.body.matrixWorld);
+       if(habits.action!==action||!(palm.dot(inward)>.5))failed.push([id,action,s]);
+      }
+     }
+     return failed
+    });
+    assert.deepEqual(reversed,[],'Palm facing away from the face');
+    console.log('Inward palms: six gestures across all applicable characters OK');
+   }
    console.log(file,'OK');
   }
   assert.deepEqual(errors,[])

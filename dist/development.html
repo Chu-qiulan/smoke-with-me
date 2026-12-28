@@ -7659,7 +7659,7 @@ const habits=(()=>{
   const wrist=j['wrist'+s],arm=j['arm'+s];
   const point=j.body.worldToLocal(j.head.localToWorld(vec(x,y,z)));
   const axis=vec(-s*.29,.945,-.154).normalize();
-  const right=vec().crossVectors(axis,vec(0,0,-1)).normalize();
+  const right=vec().crossVectors(vec(0,0,-1),axis).normalize();
   const palm=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(right,axis.clone().negate(),vec().crossVectors(right,axis).negate()));
   const end=point.addScaledVector(axis,-.105);
   const start=j.body.worldToLocal(wrist.getWorldPosition(vec()));
