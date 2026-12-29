@@ -74,7 +74,7 @@ sealed class Balcony : Form {
         test=testing;testDesktop=desktopTest;testDir=Path.Combine(Root,"..","checks");
         if(testStep!=null)testDir=Path.Combine(testDir,"restart");
         if(test){Directory.CreateDirectory(testDir);File.WriteAllText(Path.Combine(testDir,"run.txt"),"");}
-        Text="Smoke with Me  |  Desktop Preview 0.3";
+        Text="Smoke with Me  |  Desktop Preview 0.3.1";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition=FormStartPosition.CenterScreen;
         BackColor=Color.FromArgb(37,30,51);
@@ -338,7 +338,7 @@ sealed class Balcony : Form {
         poll.Stop();LeaveDesktop();
         if(Shell.Attached)Shell.Detach(Handle);
         mini=false;TopMost=false;WindowState=FormWindowState.Normal;
-        Text="Smoke with Me  |  Desktop Preview 0.3";
+        Text="Smoke with Me  |  Desktop Preview 0.3.1";
         FormBorderStyle=FormBorderStyle.Sizable;FitToolbar();
         bar.Visible=true;desktopItem.Checked=false;
         if(!Screen.FromRectangle(normal).WorkingArea.IntersectsWith(normal))normal.Location=Screen.PrimaryScreen.WorkingArea.Location;

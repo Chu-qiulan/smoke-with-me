@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
-  <Product Id="{FD0CCD73-F652-4778-9D3F-45C9D38B61C5}" Name="Smoke with Me" Language="!(loc.Lang)"
-           Version="0.3.0" Manufacturer="Chu-qiulan" UpgradeCode="{9F828C5B-B0AE-44EF-9393-608BB2A91FA3}">
+  <Product Id="{AEECF4F9-9FB3-4173-B736-CE1235A43228}" Name="Smoke with Me" Language="!(loc.Lang)"
+           Version="0.3.1" Manufacturer="Chu-qiulan" UpgradeCode="{9F828C5B-B0AE-44EF-9393-608BB2A91FA3}">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" />
     <MajorUpgrade DowngradeErrorMessage="!(loc.Newer)" />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />

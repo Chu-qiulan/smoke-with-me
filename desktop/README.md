@@ -1,8 +1,12 @@
-# 陪一根 · Desktop Preview 0.3
+# 陪一根 · Desktop Preview 0.3.1
 
-[中文离线安装包](./SmokeWithMe-0.3-zh-CN.msi?raw=true) · [English offline installer](./SmokeWithMe-0.3-en-US.msi?raw=true) · [图解 / Quick start](../README.md)
+[中文离线安装包](./SmokeWithMe-0.3.1-zh-CN.msi?raw=true) · [English offline installer](./SmokeWithMe-0.3.1-en-US.msi?raw=true) · [图解 / Quick start](../README.md)
 
-[下载 Windows x64 便携版 0.3](./SmokeWithMe-Desktop-0.3-win-x64.zip?raw=true)
+[下载 Windows x64 便携版 0.3.1](./SmokeWithMe-Desktop-0.3.1-win-x64.zip?raw=true)
+
+0.3.1 修正了整理刘海、拨耳朵、揉眼、打哈欠、迎风压发和托腮时的手掌朝向。升级前请右键托盘里的猫图标，点「Exit Smoke with Me」，再运行新版安装包。
+
+Version 0.3.1 fixes reversed palms in six face and hair gestures. To update, right-click the tray cat, choose “Exit Smoke with Me”, then run the new installer.
 
 解压整个压缩包，打开 `SmokeWithMe/SmokeWithMe.exe`。需要 Microsoft Edge WebView2 运行时，无需安装 Wallpaper Engine。
 

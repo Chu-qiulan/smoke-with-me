@@ -1,6 +1,6 @@
 # 陪一根 · Smoke with Me
 
-**[下载 Windows 离线安装包（中文向导）](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3-zh-CN.msi)**　·　**[Download for Windows (English setup)](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3-en-US.msi)**
+**[下载 Windows 离线安装包（中文向导）](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3.1-zh-CN.msi)**　·　**[Download for Windows (English setup)](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3.1-en-US.msi)**
 
 [中文使用说明](#中文)　·　[English guide](#english)　·　[如何卸载](#如何卸载)　·　[Uninstall](#uninstall)　·　[Steam 创意工坊 / Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856287097)
 
@@ -16,7 +16,7 @@
 
 ### 第一次用，跟着这三步走
 
-1. **[点这里下载](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3-zh-CN.msi)**。下载好后，按键盘上的 **Windows 键 + E**，在左边点 **下载**。双击名字叫 **SmokeWithMe-0.3-zh-CN** 的文件。文件名最后有 **.msi** 也一样。
+1. **[点这里下载](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3.1-zh-CN.msi)**。下载好后，按键盘上的 **Windows 键 + E**，在左边点 **下载**。双击名字叫 **SmokeWithMe-0.3.1-zh-CN** 的文件。文件名最后有 **.msi** 也一样。
 2. **点「下一步」→「安装」→「完成」**。回到桌面，双击小猫图标 **Smoke with Me**。第一次打开会先出现一个窗口。
 3. **点右上角橙色的 Set as Wallpaper**。下面这排按钮里，最右边那个就是。窗口会收起来，阳台就留在主屏幕上了。
 
@@ -44,7 +44,7 @@
 - **提示缺少 WebView2**　请先从[微软网页](https://developer.microsoft.com/microsoft-edge/webview2/#download)下载 **Evergreen Standalone Installer** 下的 **x64**，装好后再打开小猫。壁纸本身可以离线安装和使用，电脑需要有 WebView2 和 .NET Framework 4.8。要带到没网的电脑上，请提前准备好缺少的组件。
 - **提示发布者未知**　这是尚未数字签名的预览版。请确认下载来源，拿不准时先取消安装。
 - **已有 Wallpaper Engine**　直接到 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3856287097)点「订阅」，然后在 Wallpaper Engine 里选这张壁纸。两种方式选一种就够了。
-- **想免安装**　[下载便携版 ZIP](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-Desktop-0.3-win-x64.zip)，右键选「全部解压」，打开解压出来的文件夹，双击 **SmokeWithMe.exe**。请把同文件夹里的文件放在一起。
+- **想免安装**　[下载便携版 ZIP](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-Desktop-0.3.1-win-x64.zip)，右键选「全部解压」，打开解压出来的文件夹，双击 **SmokeWithMe.exe**。请把同文件夹里的文件放在一起。
 
 </details>
 
@@ -54,7 +54,7 @@ A train rolls past the apartments as the windows light up one by one. Six cats t
 
 ### Your first visit
 
-1. **[Download the offline installer](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3-en-US.msi)**. Press **Windows key + E**, choose **Downloads** on the left, then double-click **SmokeWithMe-0.3-en-US**. You may also see **.msi** at the end of the name.
+1. **[Download the offline installer](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-0.3.1-en-US.msi)**. Press **Windows key + E**, choose **Downloads** on the left, then double-click **SmokeWithMe-0.3.1-en-US**. You may also see **.msi** at the end of the name.
 2. **Click Next → Install → Finish**. Double-click the **Smoke with Me** cat icon on your desktop. The balcony opens in a window the first time.
 3. **Click the orange Set as Wallpaper button** at the far right of the bar below. The window disappears and the balcony moves to your main screen.
 
@@ -82,7 +82,7 @@ This removes the app and its shortcuts but keeps your character choices and pref
 - **Missing WebView2**　On [Microsoft’s download page](https://developer.microsoft.com/microsoft-edge/webview2/#download), choose **x64** under **Evergreen Standalone Installer**. Install it, then open the cat icon again. The wallpaper installs and runs offline. It needs WebView2 and .NET Framework 4.8 on your PC, so bring any missing components with you if the PC has no internet access.
 - **Unknown publisher**　This preview is unsigned. Check where the file came from and cancel if unsure.
 - **Already using Wallpaper Engine?** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856287097) and select the wallpaper in Wallpaper Engine. You only need one version.
-- **Prefer a portable copy?** [Download the ZIP](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-Desktop-0.3-win-x64.zip), right-click it, choose **Extract All**, open the extracted folder and double-click **SmokeWithMe.exe**. Keep the files together.
+- **Prefer a portable copy?** [Download the ZIP](https://github.com/Chu-qiulan/smoke-with-me/raw/refs/heads/desktop/desktop/SmokeWithMe-Desktop-0.3.1-win-x64.zip), right-click it, choose **Extract All**, open the extracted folder and double-click **SmokeWithMe.exe**. Keep the files together.
 
 </details>
 

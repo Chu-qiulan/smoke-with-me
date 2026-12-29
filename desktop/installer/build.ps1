@@ -7,7 +7,7 @@ try {
     if ($LASTEXITCODE) { throw 'Compilation failed' }
     foreach ($lang in 'zh-CN','en-US') {
         $locale = $lang.Substring(0,2)
-        & "$Wix\light.exe" -nologo -ext WixUIExtension -cultures:$lang -loc "installer\$locale.wxl" -spdb -out "SmokeWithMe-0.3-$lang.msi" sdk\obj\Setup.wixobj
+        & "$Wix\light.exe" -nologo -ext WixUIExtension -cultures:$lang -loc "installer\$locale.wxl" -spdb -out "SmokeWithMe-0.3.1-$lang.msi" sdk\obj\Setup.wixobj
         if ($LASTEXITCODE) { throw "Link failed for $lang" }
     }
 } finally { Pop-Location }
